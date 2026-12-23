@@ -1,0 +1,80 @@
+{
+  "persona": "F2.P03",
+  "workstream": "W1",
+  "who_i_am": "<first person: role, years, employer type, team, systems>",
+  "name": "<the work as your team names it>",
+  "description": "<what the work is and why it matters>",
+  "seniority_level": "<which level does the work; what seniors keep>",
+  "how_often": "<how often it comes up, and its deadlines>",
+  "time_to_complete": "<elapsed time and effort of one instance>",
+  "starts_from": "<what triggers the work; what you hold at the start>",
+  "delivers": "<what the work hands over, and to whom>",
+  "phases": [
+    {
+      "id": "P1",
+      "name": "<short phase name>",
+      "goal": "<what is true when this phase is finished>",
+      "how_i_do_it": "<your own method, incl. judgment calls and how you make them>",
+      "before_moving_on": "<what you confirm before starting the next phase>",
+      "milestones": ["M1"]
+    },
+    {
+      "id": "P2",
+      "name": "<short phase name>",
+      "goal": "<what is true when this phase is finished>",
+      "how_i_do_it": "<your own method, incl. judgment calls and how you make them>",
+      "before_moving_on": "<what you confirm before starting the next phase>",
+      "milestones": ["M2", "M3"]
+    },
+    {
+      "id": "P3",
+      "name": "<short phase name>",
+      "goal": "<what is true when this phase is finished>",
+      "how_i_do_it": "<your own method, incl. judgment calls and how you make them>",
+      "before_moving_on": "<what you confirm before handing the work over>",
+      "milestones": ["M4"]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "result": "<an outcome a reviewer can check, not an activity>",
+      "phase": "P1",
+      "depends_on": [],
+      "what_it_takes": "<the steps you take to reach it>",
+      "acceptance_criteria": "<how a reviewer checks that the result holds>",
+      "easily_missed": "<the mistake, why it looks right, what gives it away>",
+      "effort": "<how long it takes; what makes it take longer>"
+    },
+    {
+      "id": "M2",
+      "result": "<an outcome a reviewer can check, not an activity>",
+      "phase": "P2",
+      "depends_on": ["M1"],
+      "what_it_takes": "<the steps you take to reach it>",
+      "acceptance_criteria": "<how a reviewer checks that the result holds>",
+      "easily_missed": "<the mistake, why it looks right, what gives it away>",
+      "effort": "<how long it takes; what makes it take longer>"
+    },
+    {
+      "id": "M3",
+      "result": "<an outcome a reviewer can check, not an activity>",
+      "phase": "P2",
+      "depends_on": ["M1", "M2"],
+      "what_it_takes": "<the steps you take to reach it>",
+      "acceptance_criteria": "<how a reviewer checks that the result holds>",
+      "easily_missed": "<the mistake, why it looks right, what gives it away>",
+      "effort": "<how long it takes; what makes it take longer>"
+    },
+    {
+      "id": "M4",
+      "result": "<an outcome a reviewer can check, not an activity>",
+      "phase": "P3",
+      "depends_on": ["M2", "M3"],
+      "what_it_takes": "<the steps you take to reach it>",
+      "acceptance_criteria": "<how a reviewer checks that the result holds>",
+      "easily_missed": "<the mistake, why it looks right, what gives it away>",
+      "effort": "<how long it takes; what makes it take longer>"
+    }
+  ]
+}

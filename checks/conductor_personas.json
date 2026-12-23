@@ -1,0 +1,175 @@
+{
+ "catalog_version": "seed-2026-12-18",
+ "source": "Standardised persona/workstream list used to seed Conductor task repositories (#project-conductor, 2026-11-13; the v2 personas, whose ids are the client's persona ids, added 2026-12-18; v2 backend tasks use P01, which gained W12-W17 for them). A task repository is named <persona>-<workstream>-<hash>, each name in lower dash case; a rubric task adds rubric- in front and a v2 task adds v2- in front, after any rubric- (rubric-v2-ml-infrastructure-model-quantization-<hash>).",
+ "personas": [
+  {
+   "persona_id": "P01",
+   "persona": "Backend Engineering",
+   "description": "Systems/backend software engineer",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Service Design"},
+    {"workstream_id": "W2", "workstream": "Service Development"},
+    {"workstream_id": "W3", "workstream": "Backend Debugging"},
+    {"workstream_id": "W4", "workstream": "Database Evolution"},
+    {"workstream_id": "W5", "workstream": "Performance Engineering"},
+    {"workstream_id": "W6", "workstream": "Release Engineering"},
+    {"workstream_id": "W7", "workstream": "Service Operations"},
+    {"workstream_id": "W8", "workstream": "Software Compatibility"},
+    {"workstream_id": "W9", "workstream": "Backend Security"},
+    {"workstream_id": "W10", "workstream": "Reviews and Documentation"},
+    {"workstream_id": "W11", "workstream": "Engineering Planning"},
+    {"workstream_id": "W12", "workstream": "Build Systems"},
+    {"workstream_id": "W13", "workstream": "Query Performance"},
+    {"workstream_id": "W14", "workstream": "Systems Programming"},
+    {"workstream_id": "W15", "workstream": "Storage Engines"},
+    {"workstream_id": "W16", "workstream": "Database Migration"},
+    {"workstream_id": "W17", "workstream": "Fleet Operations"}
+   ]
+  },
+  {
+   "persona_id": "P02",
+   "persona": "Full Stack Engineering",
+   "description": "Web/full-stack engineer",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Web Feature Development"},
+    {"workstream_id": "W2", "workstream": "API Data Design"},
+    {"workstream_id": "W3", "workstream": "Legacy Web Modernization"},
+    {"workstream_id": "W4", "workstream": "Web Performance"},
+    {"workstream_id": "W5", "workstream": "Web Testing"},
+    {"workstream_id": "W6", "workstream": "Accessible Interface Design"},
+    {"workstream_id": "W7", "workstream": "Web Security"},
+    {"workstream_id": "W8", "workstream": "Web Operations"},
+    {"workstream_id": "W9", "workstream": "Web Solution Design"},
+    {"workstream_id": "W10", "workstream": "Web Integrations"}
+   ]
+  },
+  {
+   "persona_id": "P25",
+   "persona": "Trade Compliance",
+   "description": "Trade-compliance / Intrastat reporting specialist",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Intrastat Preparation"},
+    {"workstream_id": "W2", "workstream": "Trade Reconciliation"},
+    {"workstream_id": "W3", "workstream": "Trade Discrepancy Resolution"},
+    {"workstream_id": "W4", "workstream": "Declaration Filing"},
+    {"workstream_id": "W5", "workstream": "Trade Master Data"},
+    {"workstream_id": "W6", "workstream": "Classification and Origin"},
+    {"workstream_id": "W7", "workstream": "Reporting Obligations"},
+    {"workstream_id": "W8", "workstream": "Customs Reporting Review"},
+    {"workstream_id": "W9", "workstream": "Trade Restrictions Screening"},
+    {"workstream_id": "W10", "workstream": "Compliance Controls"},
+    {"workstream_id": "W11", "workstream": "Regulatory Change Management"},
+    {"workstream_id": "W12", "workstream": "Trade Reporting Automation"},
+    {"workstream_id": "W13", "workstream": "Excise Movement Accounting"}
+   ]
+  },
+  {
+   "persona_id": "F2.P03",
+   "persona": "ML Infrastructure",
+   "description": "ML infrastructure / training-and-serving engineer",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Model Export Parity"},
+    {"workstream_id": "W2", "workstream": "Model Quantization"},
+    {"workstream_id": "W3", "workstream": "Accelerator Emulation"},
+    {"workstream_id": "W4", "workstream": "Checkpoint Reproducibility"},
+    {"workstream_id": "W5", "workstream": "Distributed Training"},
+    {"workstream_id": "W6", "workstream": "Training Debugging"},
+    {"workstream_id": "W7", "workstream": "Decoding Correctness"}
+   ]
+  },
+  {
+   "persona_id": "F2.P04",
+   "persona": "Data Pipeline Engineering",
+   "description": "Data pipeline / streaming engineer",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Legacy Data Recovery"},
+    {"workstream_id": "W2", "workstream": "Billing Reconciliation"},
+    {"workstream_id": "W3", "workstream": "Data Quality Audits"},
+    {"workstream_id": "W4", "workstream": "Streaming Pipelines"},
+    {"workstream_id": "W5", "workstream": "Entity Resolution"}
+   ]
+  },
+  {
+   "persona_id": "F2.P08",
+   "persona": "Applied Data Science",
+   "description": "Applied data scientist",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Benchmark Integrity"},
+    {"workstream_id": "W2", "workstream": "Survival Analysis"},
+    {"workstream_id": "W3", "workstream": "Causal Inference"},
+    {"workstream_id": "W4", "workstream": "Time Series Forecasting"},
+    {"workstream_id": "W5", "workstream": "Ranking Evaluation"}
+   ]
+  },
+  {
+   "persona_id": "F2.P10",
+   "persona": "Digital Forensics",
+   "description": "Digital forensics / incident-response analyst",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Malware Analysis"},
+    {"workstream_id": "W2", "workstream": "Network Forensics"},
+    {"workstream_id": "W3", "workstream": "Disk Forensics"},
+    {"workstream_id": "W4", "workstream": "Incident Response"}
+   ]
+  },
+  {
+   "persona_id": "F2.P11",
+   "persona": "Cryptanalysis",
+   "description": "Cryptanalyst / mathematical security researcher",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Implementation Cryptanalysis"},
+    {"workstream_id": "W2", "workstream": "Cipher Recovery"},
+    {"workstream_id": "W3", "workstream": "Protocol Audit"},
+    {"workstream_id": "W4", "workstream": "PKI and Signing"},
+    {"workstream_id": "W5", "workstream": "Side Channel Analysis"}
+   ]
+  },
+  {
+   "persona_id": "F4.P01",
+   "persona": "Bioinformatics",
+   "description": "Bioinformatics / computational biology scientist",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Variant Calling"},
+    {"workstream_id": "W2", "workstream": "Single Cell Transcriptomics"},
+    {"workstream_id": "W3", "workstream": "Sequence Assembly"},
+    {"workstream_id": "W4", "workstream": "Phylogenetic Reconstruction"}
+   ]
+  },
+  {
+   "persona_id": "F4.P02",
+   "persona": "Radiochemistry",
+   "description": "Analytical chemist / radiochemistry specialist",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Nuclide Spectrometry"},
+    {"workstream_id": "W2", "workstream": "Detector Calibration"},
+    {"workstream_id": "W3", "workstream": "Decay Chain Calculations"},
+    {"workstream_id": "W4", "workstream": "Radiation Dosimetry"},
+    {"workstream_id": "W5", "workstream": "Radioanalytical Methods"}
+   ]
+  },
+  {
+   "persona_id": "F3.P01",
+   "persona": "Mechanical CAD",
+   "description": "Mechanical CAD designer / drafter",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "Structural Analysis"},
+    {"workstream_id": "W2", "workstream": "CAD Reverse Engineering"},
+    {"workstream_id": "W3", "workstream": "Parametric Modeling"},
+    {"workstream_id": "W4", "workstream": "Sheet Metal Design"},
+    {"workstream_id": "W5", "workstream": "Tooling Design"}
+   ]
+  },
+  {
+   "persona_id": "F3.P04",
+   "persona": "Digital Hardware Engineering",
+   "description": "Digital hardware / FPGA engineer",
+   "workstreams": [
+    {"workstream_id": "W1", "workstream": "DSP Hardware"},
+    {"workstream_id": "W2", "workstream": "Hardware Reverse Engineering"},
+    {"workstream_id": "W3", "workstream": "Datapath Design"},
+    {"workstream_id": "W4", "workstream": "CPU Microarchitecture"},
+    {"workstream_id": "W5", "workstream": "Memory Controllers"}
+   ]
+  }
+ ]
+}
