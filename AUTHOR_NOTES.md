@@ -26,9 +26,11 @@ Limit is 1,500 tokens. Do not mention fixed point, rounding between passes, doub
 | M2 capture decoding | exact pixels at 224x224 boxes, 4 orientations, 8 boxes each | Pillow's integer chroma tables, V before U in NV21, Pillow's rotation being counter-clockwise, padding bytes at the row end |
 | M3 resize parity | exact pixels, every width and height from 1 to 1200 | ONNX `Resize` with antialiasing is close, not equal; float32 weights are off in the last bits; Pillow rounds between passes |
 | M4 batched logits | batches of 1, 2, 3, 5 and 8 with mixed rows | using `last/` weights instead of `ema/`; assuming one orientation per batch |
-| M5 memory ceiling | peak resident memory at N = 8 | gathering every filter window needs several GiB |
+| M5 memory ceiling | peak resident memory at N = 8 | a guard more than a trap: gathering every filter tap peaks near 1.5 GiB in the horizontal pass alone, so 2 GiB leaves limited room for the rest |
 
 Hard milestone candidate: M3.
+
+Precision: plain float32 weights miss about 6 of 150,528 values per frame, each by one level (1 to 10 over 12 frames). M3 therefore rests on exact equality, and a reviewer may ask why that matters in practice.
 
 Measured: reference file 0.41 MiB, peak about 1 GiB at N = 8, logit error under 1e-5. In a separate check on a netted 1440x1080 image, ONNX Runtime's antialiased cubic `Resize` differed from Pillow on 11% of values, by up to 10 levels.
 
