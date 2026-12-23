@@ -1,0 +1,31 @@
+artifacts = ["/app/export/recognizer.onnx"]
+
+schema_version = "2.0"
+
+[task]
+name = "conductor/camera-frame-parity"
+description = "Export a server-side produce recognizer as one ONNX graph that takes raw tablet camera frames and reproduces the server's pixels and logits."
+
+[metadata]
+difficulty_explanation = "The model itself converts easily; the preprocessing around it does not. The server decodes NV21 to RGB, turns the photo upright, crops a detection box that can hang over the edge, and shrinks it with Pillow's bicubic resize. All of that has to move into the graph and match to the last uint8 value for any box from 1 to 1200 pixels a side. Pillow filters in two passes with 22-bit fixed-point weights computed in float64 and rounds to uint8 in between. ONNX Resize with antialiasing looks the same to the eye and is still wrong on many pixels. The tablet's compiler accepts no 64-bit values, control flow or dynamic sizes, the file is limited to 2 MiB so weights cannot be tabulated for every box size, and batch memory is capped. The solver has to rebuild the resampling numerics with 32-bit types while each row of a batch has its own orientation and box. People who ship mobile vision models know the resize mismatch as a source of quiet accuracy loss; few have had to remove it completely. The checkpoint is synthetic (random weights with normalisation statistics measured on generated photos), and the frames are generated to resemble netted produce under glare."
+solution_explanation = "Colour offsets are read from Pillow by converting every chroma pair and stored as small tables. Orientation is an index map with per-row coefficients. The filter argument is a ratio of small integers, held exactly in int32; the cubic and its normalisation run on float32 pairs with error-free transforms, which is precise enough to round to the same 22-bit weights as Pillow. Each weight matrix is split into high and low parts so that two float32 MatMuls give exact integer sums, and the result is rounded to uint8 after each pass. The network uses the averaged weights with batch normalisation folded in. The file is about 0.4 MiB."
+verification_explanation = "Five tests, one per milestone. M1 type- and shape-infers the graph to check the interface, allowed types, fixed sizes, absence of control flow and file size. M2 compares pixels at 1:1 scale for all four orientations, random full-range chroma, overhanging boxes and random row padding. M3 compares pixels exactly on 1,200 frames that cover every box width and every box height from 1 to 1200. M4 runs mixed batches of 1 to 8 and compares pixels exactly and logits to 1e-3; the reference solution is within about 1e-5. M5 runs a batch of 8 in its own process and reads its peak resident memory, limit 2 GiB; the reference needs about 1 GiB. Expected values are computed in the verifier from the server pipeline on frames the agent never sees. Ten wrong exports were confirmed to fail, including plain float32 weights, no antialiasing, truncated chroma conversion, no rounding between passes, last-step weights and a reversed rotation."
+category = "ML"
+subcategory = "Inference"
+tags = ["onnx", "model-export", "preprocessing", "android", "numerics"]
+expert_time_estimate_hours = 6
+relevant_experience = ""
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

@@ -44,7 +44,7 @@ One file per task. It records your design intent for this task and connects it t
 | The ask | <What this task requires for this result: the files, values, and constraints, and the professional knowledge it relies on without spelling out> |
 | Pass criteria | <Exact checks on the delivered files: values, tolerances, and rules, precise enough to write a test from> |
 | Easily missed | <Where in this task's files the trap sits, and why the wrong result looks right> |
-| Test | test_M1_accelerator_contract |
+| Test | test_M1_compile_target |
 
 | Milestone | M2 · <result> |
 |---|---|
@@ -53,7 +53,7 @@ One file per task. It records your design intent for this task and connects it t
 | The ask | <...> |
 | Pass criteria | <...> |
 | Easily missed | <...> |
-| Test | test_M2_offline_parity |
+| Test | test_M2_capture_decoding |
 
 | Milestone | M3 · <result> |
 |---|---|
@@ -62,7 +62,7 @@ One file per task. It records your design intent for this task and connects it t
 | The ask | <...> |
 | Pass criteria | <...> |
 | Easily missed | <...> |
-| Test | test_M3_earliest_emission |
+| Test | test_M3_resize_parity |
 
 | Milestone | M4 · <result> |
 |---|---|
@@ -71,7 +71,7 @@ One file per task. It records your design intent for this task and connects it t
 | The ask | <...> |
 | Pass criteria | <...> |
 | Easily missed | <...> |
-| Test | test_M4_continuous_batching |
+| Test | test_M4_batched_logits |
 
 | Milestone | M5 · <result> |
 |---|---|
@@ -80,4 +80,4 @@ One file per task. It records your design intent for this task and connects it t
 | The ask | <...> |
 | Pass criteria | <...> |
 | Easily missed | <...> |
-| Test | test_M5_long_streams |
+| Test | test_M5_memory_ceiling |
